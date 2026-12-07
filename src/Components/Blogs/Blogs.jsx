@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Blog from './Blog/Blog';
 
-const Blogs = () => {
+const Blogs = ({handleBookMarks}) => {
 
     const [blogs, setBlogs] = useState([]);
 
@@ -20,7 +20,7 @@ const Blogs = () => {
 
             <div className="all-bl grid justify-center md:grid-cols-2 gap-3.5 ">
                 {
-                    blogs.map((blog) => <Blog blog={blog}></Blog>)
+                    blogs.map((blog, idx) => <Blog key={idx} handleBookMarks={handleBookMarks} blog={blog}></Blog>)
                 }
             </div>
         </div>

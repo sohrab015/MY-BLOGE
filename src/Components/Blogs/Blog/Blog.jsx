@@ -1,7 +1,7 @@
 import React from 'react';
 import { Bookmark } from 'lucide-react'
-const Blog = ({ blog }) => {
-    console.log(blog)
+const Blog = ({ blog, handleBookMarks }) => {
+    // console.log(blog)
     return (
         <div>
 
@@ -34,7 +34,7 @@ const Blog = ({ blog }) => {
                     </div>
 
                     <div className="card-actions justify-between">
-                        <Bookmark />
+                        <button onClick={() => handleBookMarks(blog)}><Bookmark /></button>
                         <button className="btn btn-primary btn-sm">Mark as Read</button>
                     </div>
                 </div>

@@ -1,27 +1,38 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+
 import './App.css'
 import Navbar from './Components/Navbar/Navbar'
 import Blogs from './Components/Blogs/Blogs'
+import { useState } from 'react'
+import BookmarkList from './Components/bookmarkList/BookmarkList'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [bookmark, setBookmark] = useState([])
+
+  const handleBookMarks = (blog) => {
+    // console.log(blog)
+    if (!bookmark.includes(blog)) {
+    setBookmark([...bookmark, blog])
+    }
+  }
+
+  console.log(bookmark)
 
   return (
     <>
       <Navbar></Navbar>
 
-      <div className="main-container flex flex-col md:flex-row">
+      <div className="main-container gap-5 flex flex-col md:flex-row">
 
         <div className="left-container md:not-first:not-odd:w-[70%]">
-          <Blogs></Blogs>
+          <Blogs handleBookMarks={handleBookMarks}></Blogs>
         </div>
 
-        <div className="right-container md:w-[30%]">
-          <h1>Reading Time: 0</h1>
-          <h1>BookMarkedCount: 0</h1>
+        <div className="right-container mx-10 md:w-[30%]">
+          <h1>BookMarked Count: {bookmark.length}</h1>
+
+          {
+            bookmark.map((e, idx) => <BookmarkList key={idx} e={e}></BookmarkList>)
+          }
         </div>
       </div>
     </>
