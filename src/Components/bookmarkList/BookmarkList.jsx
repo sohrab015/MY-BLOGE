@@ -1,4 +1,5 @@
 import {Trash} from 'lucide-react'
+import {Heart} from 'lucide-react'
 
 const BookmarkList = ({ e, dltCard }) => {
     return (
@@ -20,7 +21,10 @@ const BookmarkList = ({ e, dltCard }) => {
 
                 <div className="flex justify-around my-4 text-gray-300">
                     <p>{e.publishedDate}</p>
-                    <p>{e.likes}</p>
+                    <div className='flex items-center gap-1'>
+                        <Heart />
+                        <p>{e.likes}</p>
+                    </div>
                 </div>
 
                 <button onClick={() => {
