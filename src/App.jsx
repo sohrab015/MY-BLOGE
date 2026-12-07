@@ -8,10 +8,14 @@ import BookmarkList from './Components/bookmarkList/BookmarkList'
 function App() {
   const [bookmark, setBookmark] = useState([])
 
+  const dltCard = (id) => {
+    setBookmark(newBookmark => newBookmark.filter(item => item.id !== id))
+  }
+
   const handleBookMarks = (blog) => {
     // console.log(blog)
     if (!bookmark.includes(blog)) {
-    setBookmark([...bookmark, blog])
+      setBookmark([...bookmark, blog])
     }
   }
 
@@ -31,7 +35,7 @@ function App() {
           <h1>BookMarked Count: {bookmark.length}</h1>
 
           {
-            bookmark.map((e, idx) => <BookmarkList key={idx} e={e}></BookmarkList>)
+            bookmark.map((e, idx) => <BookmarkList key={idx} dltCard={dltCard} e={e}></BookmarkList>)
           }
         </div>
       </div>
