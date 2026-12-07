@@ -1,3 +1,4 @@
+import {Trash} from 'lucide-react'
 
 const BookmarkList = ({ e }) => {
     return (
@@ -21,6 +22,8 @@ const BookmarkList = ({ e }) => {
                     <p>{e.publishedDate}</p>
                     <p>{e.likes}</p>
                 </div>
+
+                <button><div className='flex gap-3 justify-center bg-red-950 py-5 rounded-full mt-5'><Trash /> Delete</div></button>
 
             </div>
         </div>
